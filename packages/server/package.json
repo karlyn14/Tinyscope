@@ -1,0 +1,14 @@
+{
+  "name": "@tinyscope/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@tinyscope/shared": "workspace:*",
+    "fastify": "^5.0.0"
+  }
+}

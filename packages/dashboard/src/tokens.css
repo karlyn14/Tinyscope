@@ -1,0 +1,33 @@
+/* TinyScope design tokens: "Paper Instrument".
+   Red means "pay attention". Green means healthy. Nothing else is coloured.
+   Status is never colour-only: always pair it with a text label. */
+:root {
+  --paper: #f4f2ec;
+  --paper-raised: #fbfaf6;
+  --ink: #1b1a17;
+  --ink-soft: #5c5950;
+  --rule: #d9d5c9;
+  --alert: #b3261e;
+  --ok: #2f6b3a;
+
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-ui: "IBM Plex Sans", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--font-ui);
+}
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
