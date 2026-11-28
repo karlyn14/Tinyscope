@@ -1,7 +1,17 @@
 import Fastify, { type FastifyError, type FastifyInstance } from "fastify";
 import { IngestBatch, LIMITS } from "@tinyscope/shared";
+import { registerAuthRoutes } from "./auth/routes.js";
+import { SessionStore } from "./auth/sessions.js";
+import { UserStore } from "./auth/users.js";
 
-export function buildApp(): FastifyInstance {
+export interface AppOptions {
+  users?: UserStore;
+  sessions?: SessionStore;
+  /** Set true behind HTTPS so the session cookie is only sent over secure connections. */
+  secureCookie?: boolean;
+}
+
+export function buildApp(opts: AppOptions = {}): FastifyInstance {
   const app = Fastify({ logger: false, bodyLimit: LIMITS.MAX_BODY_BYTES });
 
   // Every error leaves the API in the same shape: { error: { code, message, hint } }.
@@ -23,6 +33,12 @@ export function buildApp(): FastifyInstance {
   });
 
   app.get("/healthz", async () => ({ status: "ok" }));
+
+  registerAuthRoutes(app, {
+    users: opts.users ?? new UserStore(),
+    sessions: opts.sessions ?? new SessionStore(),
+    secureCookie: opts.secureCookie ?? false,
+  });
 
   app.post("/v1/ingest", async (req, reply) => {
     const parsed = IngestBatch.safeParse(req.body);

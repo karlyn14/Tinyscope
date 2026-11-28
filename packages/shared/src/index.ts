@@ -68,3 +68,12 @@ export type LogEventT = z.infer<typeof LogEvent>;
 export type MetricEventT = z.infer<typeof MetricEvent>;
 export type TelemetryEventT = z.infer<typeof TelemetryEvent>;
 export type IngestBatchT = z.infer<typeof IngestBatch>;
+
+export const LoginBody = z
+  .object({
+    email: z.string().email().max(254),
+    // Upper bound stops someone making the server hash a huge string.
+    password: z.string().min(1).max(256),
+  })
+  .strict();
+export type LoginBodyT = z.infer<typeof LoginBody>;

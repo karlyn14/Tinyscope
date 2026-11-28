@@ -7,7 +7,7 @@ Core focus: durability, recovery and backpressure.
 - `packages/shared`: wire-format schemas and limits (the contract between SDK and server)
 - `packages/server`: ingest API (later: WAL, writer, SQLite, query, alerts)
 - `packages/sdk`: client library (M6)
-- `packages/dashboard`: React UI (login first, full dashboard in M8)
+- `packages/dashboard`: React UI (sign-in page and quickstart now, full dashboard in M8)
 
 ## Run
 ```bash
@@ -20,4 +20,6 @@ pnpm dev:dashboard # http://localhost:5173 (needs the server running)
 ```
 
 ## Status
-M0 done. M1a (ingest validation) in progress. Next: login, API key auth, rate limits, gzip caps.
+M0 done. M1a (ingest validation) done. Login (server and page) done. Next: API key auth, rate limits, gzip caps.
+
+See `docs/user-journey.md` for the user journey.
