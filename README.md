@@ -17,9 +17,10 @@ pnpm test          # all tests
 pnpm typecheck     # all packages
 pnpm dev:server    # http://127.0.0.1:8080
 pnpm dev:dashboard # http://localhost:5173 (needs the server running)
+node scripts/demo-gzip.mjs   # viva demo of gzip handling (needs TS_KEY, see the script)
 ```
 
 ## Status
-M0 done. M1a (ingest validation) done. Login (server and page) done. Next: API key auth, rate limits, gzip caps.
+M0 done. M1a (ingest validation) done. Login (server and page) done. API keys, per-key rate limiting, safe gzip handling and fuzz tests done: M1 complete. Next: M2 (SQLite, deduplication).
 
 See `docs/user-journey.md` for the user journey.

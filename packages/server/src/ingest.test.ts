@@ -1,6 +1,7 @@
 import { describe, test, expect } from "vitest";
 import { randomUUID } from "node:crypto";
 import { buildApp } from "./app.js";
+import { ApiKeyStore } from "./keys/apikeys.js";
 
 const log = () => ({
   type: "log", event_id: randomUUID(), ts: Date.now(), service: "checkout",
@@ -12,10 +13,12 @@ const metric = () => ({
 });
 
 async function post(payload: unknown, raw = false) {
-  const app = buildApp();
+  const keys = new ApiKeyStore();
+  const { key } = keys.create("test");
+  const app = buildApp({ keys });
   const res = await app.inject({
     method: "POST", url: "/v1/ingest",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
     payload: raw ? (payload as string) : JSON.stringify(payload),
   });
   await app.close();

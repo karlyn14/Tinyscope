@@ -53,3 +53,25 @@ export async function logout(): Promise<void> {
     /* nothing useful to do: the cookie simply stays until it expires */
   }
 }
+
+export type CreateKeyResult =
+  | { ok: true; key: string; name: string; prefix: string }
+  | { ok: false; error: ApiError };
+
+/** Creates an API key. The plaintext key is returned only this once. */
+export async function createKey(name: string): Promise<CreateKeyResult> {
+  try {
+    const res = await fetch("/v1/keys", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name }),
+    });
+    const body = (await res.json().catch(() => null)) as
+      | { key?: string; name?: string; prefix?: string; error?: ApiError }
+      | null;
+    if (res.ok && body?.key) return { ok: true, key: body.key, name: body.name ?? name, prefix: body.prefix ?? "" };
+    return { ok: false, error: body?.error ?? { code: "unknown", message: "Could not create the key.", hint: "Try again in a moment." } };
+  } catch {
+    return { ok: false, error: NETWORK_ERROR };
+  }
+}

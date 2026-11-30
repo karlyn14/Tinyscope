@@ -24,6 +24,13 @@ function readCookie(req: FastifyRequest, name: string): string | null {
   return null;
 }
 
+/** The signed-in user for this request (from the session cookie), or undefined. */
+export function currentUser(req: FastifyRequest, sessions: SessionStore, users: UserStore) {
+  const sid = readCookie(req, SESSION_COOKIE);
+  const userId = sid ? sessions.get(sid) : null;
+  return userId ? users.findById(userId) : undefined;
+}
+
 export function registerAuthRoutes(app: FastifyInstance, deps: AuthDeps): void {
   const { users, sessions } = deps;
   // Two limiters: one per email (guessing one account) and one per IP (trying many accounts).
@@ -75,9 +82,7 @@ export function registerAuthRoutes(app: FastifyInstance, deps: AuthDeps): void {
   });
 
   app.get("/v1/auth/me", async (req, reply) => {
-    const sid = readCookie(req, SESSION_COOKIE);
-    const userId = sid ? sessions.get(sid) : null;
-    const user = userId ? users.findById(userId) : undefined;
+    const user = currentUser(req, sessions, users);
     if (!user) {
       return reply.code(401).send(apiError("not_signed_in", "You are not signed in.", "Sign in to continue."));
     }

@@ -3,7 +3,7 @@
 import { z } from "zod";
 
 export const LIMITS = {
-  /** Max size of one request body, in bytes (compressed size is checked separately in M1c). */
+  /** Max size of one request body in bytes. Applies to the compressed size AND to the size after gunzip. */
   MAX_BODY_BYTES: 1_000_000,
   MAX_EVENTS_PER_BATCH: 1000,
   MAX_MESSAGE_CHARS: 8192,
@@ -77,3 +77,8 @@ export const LoginBody = z
   })
   .strict();
 export type LoginBodyT = z.infer<typeof LoginBody>;
+
+export const CreateKeyBody = z
+  .object({ name: z.string().trim().min(1).max(64) })
+  .strict();
+export type CreateKeyBodyT = z.infer<typeof CreateKeyBody>;
